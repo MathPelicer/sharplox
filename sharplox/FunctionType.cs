@@ -2,5 +2,5 @@ namespace sharplox;
 
 public enum FunctionType
 {
-    NONE, FUNCTION, METHOD
+    NONE, FUNCTION, METHOD, INITIALIZER
 }

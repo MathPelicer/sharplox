@@ -121,6 +121,11 @@ public class Resolver(Interpreter interpreter) : Expr.IVisitor<object>, Stmt.IVi
 
         if(stmt._value != null)
         {
+            if(currentFunction == FunctionType.INITIALIZER)
+            {
+                Program.Error(stmt._keyword, "Can't return a value from the initializer");
+            }
+            
             Resolve(stmt._value);
         }
 
@@ -205,6 +210,12 @@ public class Resolver(Interpreter interpreter) : Expr.IVisitor<object>, Stmt.IVi
         foreach (Stmt.Function method in stmt._methods)
         {
             FunctionType declaration = FunctionType.METHOD;
+
+            if (method._name.lexeme.Equals("init"))
+            {
+                declaration = FunctionType.INITIALIZER;
+            }
+
             ResolveFunction(method, declaration);
         }
 

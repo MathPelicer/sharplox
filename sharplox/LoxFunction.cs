@@ -29,6 +29,11 @@ public class LoxFunction(Stmt.Function declaration, Environment clojure, bool is
         }
         catch (Return returnValue)
         {
+            if (IsInitializer)
+            {
+                return _clojure.GetAt(0, "this");    
+            }
+
             return returnValue.value;
         }
 
