@@ -361,6 +361,18 @@ public class Interpreter : Expr.IVisitor<object>, Stmt.IVisitor<object>
 
     public object VisitClassStmt(Class stmt)
     {
+        object? superclass = null;
+
+        if(stmt._superclass != null)
+        {
+            superclass = Evaluate(stmt._superclass);
+
+            if(superclass is not LoxClass)
+            {
+                throw new RuntimeError(stmt._superclass._name, "Superclass must be a class");
+            }
+        }
+
         environment.Define(stmt._name.lexeme, null);
 
         Dictionary<string, LoxFunction> methods = [];
@@ -370,7 +382,7 @@ public class Interpreter : Expr.IVisitor<object>, Stmt.IVisitor<object>
             methods[method._name.lexeme] = function;
         }
 
-        LoxClass loxClass = new(stmt._name.lexeme, methods);
+        LoxClass loxClass = new(stmt._name.lexeme, (LoxClass)superclass, methods);
         
         environment.Assign(stmt._name, loxClass);
 

@@ -203,6 +203,16 @@ public class Resolver(Interpreter interpreter) : Expr.IVisitor<object>, Stmt.IVi
         Declare(stmt._name);
         Define(stmt._name);
 
+        if(stmt._superclass != null && string.Equals(stmt._name.lexeme, stmt._superclass._name.lexeme))
+        {
+            Program.Error(stmt._superclass._name, "A class can't inherit from itself.");    
+        }
+
+        if(stmt._superclass != null)
+        {
+            Resolve(stmt._superclass);
+        }
+
         BeginScope();
         
         _scopes.Peek()["this"] = true;

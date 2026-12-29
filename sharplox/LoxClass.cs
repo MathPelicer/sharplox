@@ -1,10 +1,10 @@
-using System.Runtime.InteropServices;
-
 namespace sharplox;
 
-public class LoxClass(string name, Dictionary<string, LoxFunction> methods) : ISharploxCallable
+public class LoxClass(string name, LoxClass superclass, Dictionary<string, LoxFunction> methods) : ISharploxCallable
 {
     public readonly string name = name;
+
+    public readonly LoxClass superclass = superclass;
 
     private readonly Dictionary<string, LoxFunction> _methods = methods;
 

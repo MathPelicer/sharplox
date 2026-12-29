@@ -24,9 +24,10 @@ public abstract class Stmt{
             return visitor.VisitBlockStmt(this);
         }
     }
-    public class Class(Token name, List<Stmt.Function> methods) : Stmt
+    public class Class(Token name, Expr.Variable superclass, List<Stmt.Function> methods) : Stmt
     {
         public readonly Token _name = name;
+        public readonly Expr.Variable _superclass = superclass;
         public readonly List<Stmt.Function> _methods = methods;
 
         public override T Accept<T>(IVisitor<T> visitor){
