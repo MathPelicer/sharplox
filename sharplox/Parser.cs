@@ -489,7 +489,8 @@ public class Parser(List<Token> tokens)
     }
 
     // primary -> NUMBER | STRING | "true" | "false" | "nil"
-    //          | "(" expression ")" ;
+    //          | "(" expression ")"
+    //          | "super" "." IDENTIFIER ;
     private Expr Primary()
     {
         if (Match(TokenType.FALSE))
@@ -511,6 +512,16 @@ public class Parser(List<Token> tokens)
         else if (Match(TokenType.IDENTIFIER))
         {
             return new Expr.Variable(Previous());
+        }
+        else if (Match(TokenType.SUPER))
+        {
+            Token keyword = Previous();
+
+            Consume(TokenType.DOT, "Expect '.' after 'super'");
+            
+            Token method = Consume(TokenType.IDENTIFIER, "Expect superclass method name.");
+            
+            return new Expr.Super(keyword, method);
         }
         else if (Match(TokenType.THIS))
         {

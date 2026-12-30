@@ -10,6 +10,7 @@ public abstract class Expr{
         T VisitCallExpr(Call expr);
         T VisitGetExpr(Get expr);
         T VisitSetExpr(Set expr);
+        T VisitSuperExpr(Super expr);
         T VisitThisExpr(This expr);
         T VisitGroupingExpr(Grouping expr);
         T VisitLiteralExpr(Literal expr);
@@ -64,6 +65,15 @@ public abstract class Expr{
 
         public override T Accept<T>(IVisitor<T> visitor){
             return visitor.VisitSetExpr(this);
+        }
+    }
+    public class Super(Token keyword, Token method) : Expr
+    {
+        public readonly Token _keyword = keyword;
+        public readonly Token _method = method;
+
+        public override T Accept<T>(IVisitor<T> visitor){
+            return visitor.VisitSuperExpr(this);
         }
     }
     public class This(Token keyword) : Expr

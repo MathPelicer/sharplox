@@ -16,6 +16,7 @@
             "Call : Expr callee, Token paren, List<Expr> arguments",
             "Get: Expr obj, Token name",
             "Set: Expr obj, Token name, Expr value",
+            "Super: Token keyword, Token method",
             "This: Token keyword",
             "Grouping: Expr expression",
             "Literal: Object value",
