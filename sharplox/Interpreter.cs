@@ -375,6 +375,12 @@ public class Interpreter : Expr.IVisitor<object>, Stmt.IVisitor<object>
 
         environment.Define(stmt._name.lexeme, null);
 
+        if(stmt._superclass != null)
+        {
+            environment = new Environment(environment);
+            environment.Define("super", superclass);
+        }
+
         Dictionary<string, LoxFunction> methods = [];
         foreach (Function method in stmt._methods)
         {
@@ -383,8 +389,32 @@ public class Interpreter : Expr.IVisitor<object>, Stmt.IVisitor<object>
         }
 
         LoxClass loxClass = new(stmt._name.lexeme, (LoxClass)superclass, methods);
+
+        if(superclass != null)
+        {
+            environment = environment.enclosing;
+        }
         
         environment.Assign(stmt._name, loxClass);
+
+        return null;
+    }
+
+    public object VisitSuperExpr(Expr.Super expr)
+    {
+        var isFound = locals.TryGetValue(expr, out var distance);
+
+        if (isFound)
+        {
+            LoxClass superclass = (LoxClass)environment.GetAt(distance, "super");
+
+            LoxInstance instance = (LoxInstance)environment.GetAt(distance - 1, "this");
+
+            LoxFunction method = superclass.FindMethod(expr._method.lexeme) 
+                ?? throw new RuntimeError(expr._method, $"Undefined property '${expr._method.lexeme}'.");
+            
+            return method.Bind(instance);
+        }
 
         return null;
     }

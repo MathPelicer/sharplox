@@ -213,6 +213,12 @@ public class Resolver(Interpreter interpreter) : Expr.IVisitor<object>, Stmt.IVi
             Resolve(stmt._superclass);
         }
 
+        if(stmt._superclass != null)
+        {
+            BeginScope();
+            _scopes.Peek()["super"] = true;
+        }
+
         BeginScope();
         
         _scopes.Peek()["this"] = true;
@@ -231,7 +237,18 @@ public class Resolver(Interpreter interpreter) : Expr.IVisitor<object>, Stmt.IVi
 
         EndScope();
         
+        if(stmt._superclass != null)
+        {
+            EndScope();
+        }
+
         currentClass = enclosingClass;
+        return null;
+    }
+
+    public object VisitSuperExpr(Expr.Super expr)
+    {
+        ResolveLocal(expr, expr._keyword);
         return null;
     }
 
