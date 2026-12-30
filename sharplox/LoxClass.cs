@@ -48,6 +48,11 @@ public class LoxClass(string name, LoxClass superclass, Dictionary<string, LoxFu
             return method!;    
         }
 
+        if(superclass != null)
+        {
+            return superclass.FindMethod(lexeme);
+        }
+
         return null;
     }
 }
