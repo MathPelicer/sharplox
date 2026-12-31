@@ -14,7 +14,7 @@ public class Resolver(Interpreter interpreter) : Expr.IVisitor<object>, Stmt.IVi
     private FunctionType currentFunction = FunctionType.NONE;
 
     private enum ClassType {
-        NONE, CLASS
+        NONE, CLASS, SUBCLASS
     }
 
     private ClassType currentClass = ClassType.NONE;
@@ -248,6 +248,15 @@ public class Resolver(Interpreter interpreter) : Expr.IVisitor<object>, Stmt.IVi
 
     public object VisitSuperExpr(Expr.Super expr)
     {
+        if(currentClass == ClassType.NONE)
+        {
+            Program.Error(expr._keyword, "Can't use 'super' outside a class");
+        }
+        else if (currentClass != ClassType.SUBCLASS)
+        {
+            Program.Error(expr._keyword, "Can't use 'super' in a class without a superclass.");
+        }
+        
         ResolveLocal(expr, expr._keyword);
         return null;
     }
